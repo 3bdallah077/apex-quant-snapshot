@@ -1,6 +1,6 @@
 {
  "schema": "apex.snapshot/1",
- "generated_at": "2026-12-28T19:41:04.362710+00:00",
+ "generated_at": "2026-12-28T19:59:25.346409+00:00",
  "age_minutes": 0,
  "cadence_minutes": 240,
  "stale_after_minutes": 300,
@@ -9,7 +9,7 @@
  "candle_freshness_note": "A reader must treat the view as STALE when the newest candle is older than max_candle_age_hours, even if this file was generated moments ago. A file regenerated every few hours from a series that stopped updating is the more dangerous case, not the safer one.",
  "risk": {
   "symbol": "XAUUSD",
-  "as_of": "2026-12-28T19:41:04.466833+00:00",
+  "as_of": "2026-12-28T19:59:25.461194+00:00",
   "policy": {
    "risk_per_trade_pct": 0.5,
    "max_open_per_asset": 2,
@@ -127,7 +127,7 @@
     "close_fingerprint": "52d14c77c76998770b146b8d1653453377ea12ff40a0283f692c9af618031654",
     "close_fingerprint_bars": 100,
     "close_fingerprint_decimals": 5,
-    "code_commit_hash": "60c8f80de7fdfb9693fa0ae2a9281a04a85fd6b5"
+    "code_commit_hash": "13d572fd0dfb52d871d635c9244a60e7159bb023"
    },
    "candles": [
     {
