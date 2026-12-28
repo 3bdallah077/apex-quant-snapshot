@@ -1,6 +1,6 @@
 {
  "schema": "apex.snapshot/1",
- "generated_at": "2026-12-28T19:05:23.713751+00:00",
+ "generated_at": "2026-12-28T19:11:06.784745+00:00",
  "age_minutes": 0,
  "cadence_minutes": 240,
  "stale_after_minutes": 300,
