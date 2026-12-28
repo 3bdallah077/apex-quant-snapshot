@@ -1,10 +1,12 @@
 {
  "schema": "apex.snapshot/1",
- "generated_at": "2026-12-28T19:11:06.784745+00:00",
+ "generated_at": "2026-12-28T19:26:08.853600+00:00",
  "age_minutes": 0,
  "cadence_minutes": 240,
  "stale_after_minutes": 300,
  "freshness_note": "age_minutes is the age at generation, always 0. A reader computes the real age from generated_at; past stale_after_minutes the view must be shown as stale, not as current.",
+ "max_candle_age_hours": 26,
+ "candle_freshness_note": "A reader must treat the view as STALE when the newest candle is older than max_candle_age_hours, even if this file was generated moments ago. A file regenerated every few hours from a series that stopped updating is the more dangerous case, not the safer one.",
  "validation_statuses": [
   "CERTIFIED",
   "PAPER_VALIDATED",
@@ -24,9 +26,15 @@
     "file": "XAUUSDm_D1.jsonl",
     "sha256": "376ab5664a72af0292db3582219d8f23c465833cf350a79f8fab13448df0b42c",
     "bars": 3000,
+    "candle_count": 3000,
     "first_bar_time": 1489881600,
     "last_bar_time": 1798416000,
-    "last_close": 3588.645
+    "last_candle_time": 1798416000,
+    "last_close": 3588.645,
+    "close_fingerprint": "52d14c77c76998770b146b8d1653453377ea12ff40a0283f692c9af618031654",
+    "close_fingerprint_bars": 100,
+    "close_fingerprint_decimals": 5,
+    "code_commit_hash": "f15eabfb8ee52890a8e051eda96121e5cac0c7d3"
    },
    "candles": [
     {
@@ -1532,6 +1540,16 @@
       },
       "status": "PAPER_VALIDATED",
       "note": "Backtest of the engine strategy on this series at the declared cost. Cross-implementation difference of 2.12R on 277 trades is recorded as KL-011; this engine is the reference."
+     },
+     "forward": {
+      "sample_start": "2026-12-28",
+      "closed": 0,
+      "open": 1,
+      "avg_r": null,
+      "total_r": 0.0,
+      "kill_threshold": 20,
+      "state": "COLLECTING",
+      "note": "Forward sample: signals published before their outcome was known, at the declared cost. Append-only; a signal's state is its latest row. At 20 closed signals with an average R of zero or less the strategy is killed and becomes RESEARCH_ONLY."
      },
      "params": {
       "lookback": 63,
