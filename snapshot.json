@@ -1,6 +1,6 @@
 {
  "schema": "apex.snapshot/1",
- "generated_at": "2026-12-28T19:59:25.346409+00:00",
+ "generated_at": "2026-12-30T22:42:20.777075+00:00",
  "age_minutes": 0,
  "cadence_minutes": 240,
  "stale_after_minutes": 300,
@@ -9,7 +9,7 @@
  "candle_freshness_note": "A reader must treat the view as STALE when the newest candle is older than max_candle_age_hours, even if this file was generated moments ago. A file regenerated every few hours from a series that stopped updating is the more dangerous case, not the safer one.",
  "risk": {
   "symbol": "XAUUSD",
-  "as_of": "2026-12-28T19:59:25.461194+00:00",
+  "as_of": "2026-12-30T22:42:20.843090+00:00",
   "policy": {
    "risk_per_trade_pct": 0.5,
    "max_open_per_asset": 2,
@@ -33,10 +33,10 @@
    },
    {
     "name": "open_per_asset",
-    "value": 1,
+    "value": 2,
     "cap": 2,
     "unit": "trades",
-    "state": "OK",
+    "state": "CLOSED",
     "detail": "open signals on XAUUSD in the forward log",
     "reopens_at": null
    },
@@ -86,17 +86,21 @@
     "reopens_at": null
    }
   ],
-  "blocking": [],
+  "blocking": [
+   "open_per_asset"
+  ],
   "sample": {
    "closed": 0,
-   "open": 1,
+   "open": 2,
    "daily_r": 0,
    "cumulative_r": 0.0
   },
   "no_signal_reason": {
-   "code": "SAMPLE_EMPTY",
-   "limits": [],
-   "detail": "no limit is blocking; the forward sample has no closed trade yet, so the risk state is the policy itself and nothing has been measured against it"
+   "code": "RISK_LIMIT",
+   "limits": [
+    "open_per_asset"
+   ],
+   "detail": "a new signal is refused while any limit above is closed"
   },
   "note": "Percentages are implied by the policy itself (each trade risks 0.5% of the account it would be sized against), and are not read from any broker figure: the engine holds no account data, and a number invented for one would be worse than this one."
  },
@@ -117,33 +121,19 @@
    "asset": "XAU",
    "series": {
     "file": "XAUUSDm_D1.jsonl",
-    "sha256": "376ab5664a72af0292db3582219d8f23c465833cf350a79f8fab13448df0b42c",
+    "sha256": "800fe6f54d4b7bb69a8807e7b4b8b184de8dcf9fdd189bb7b41d7e2d675e2e5d",
     "bars": 3000,
     "candle_count": 3000,
-    "first_bar_time": 1489881600,
-    "last_bar_time": 1798416000,
-    "last_candle_time": 1798416000,
-    "last_close": 3588.645,
-    "close_fingerprint": "52d14c77c76998770b146b8d1653453377ea12ff40a0283f692c9af618031654",
+    "first_bar_time": 1490054400,
+    "last_bar_time": 1798588800,
+    "last_candle_time": 1798588800,
+    "last_close": 3526.396,
+    "close_fingerprint": "d8cd90bdc6b2983a529911654245daa4a78a261f5d6149cbf6ee7ed18c10d446",
     "close_fingerprint_bars": 100,
     "close_fingerprint_decimals": 5,
-    "code_commit_hash": "13d572fd0dfb52d871d635c9244a60e7159bb023"
+    "code_commit_hash": "5d1e7b39ccb5cf3829cab8d733db8cba3a2d80b7"
    },
    "candles": [
-    {
-     "time": 1778198400,
-     "open": 4703.996,
-     "high": 4749.575,
-     "low": 4693.892,
-     "close": 4715.138
-    },
-    {
-     "time": 1778371200,
-     "open": 4691.841,
-     "high": 4698.539,
-     "low": 4678.962,
-     "close": 4691.675
-    },
     {
      "time": 1778457600,
      "open": 4691.592,
@@ -1528,38 +1518,52 @@
      "open": 3622.313,
      "high": 3643.438,
      "low": 3581.476,
-     "close": 3588.645
+     "close": 3603.308
+    },
+    {
+     "time": 1798502400,
+     "open": 3603.41,
+     "high": 3623.974,
+     "low": 3537.358,
+     "close": 3541.012
+    },
+    {
+     "time": 1798588800,
+     "open": 3541.215,
+     "high": 3572.874,
+     "low": 3513.474,
+     "close": 3526.396
     }
    ],
    "indicators": {
     "ema20": {
      "value": {
       "warmup": 19,
-      "last": 3666.366059249811
+      "last": 3643.37724102935
      }
     },
     "ema63": {
      "value": {
       "warmup": 62,
-      "last": 3814.812992028739
+      "last": 3797.941091365594
      }
     },
     "ema50": {
      "value": {
       "warmup": 49,
-      "last": 3770.1225245202595
+      "last": 3752.463041696107
      }
     },
     "rsi14": {
      "value": {
       "warmup": 14,
-      "last": 40.1734514813736
+      "last": 35.63569537149483
      }
     },
     "atr14": {
      "value": {
       "warmup": 13,
-      "last": 74.31429472437468
+      "last": 74.06491738989446
      }
     },
     "donchian20": {
@@ -1569,39 +1573,39 @@
      },
      "middle": {
       "warmup": 19,
-      "last": 3711.0575
+      "last": 3683.907
      },
      "lower": {
       "warmup": 19,
-      "last": 3567.775
+      "last": 3513.474
      }
     },
     "bollinger20": {
      "upper": {
       "warmup": 19,
-      "last": 3691.4769
+      "last": 3665.3653
      },
      "middle": {
       "warmup": 19,
-      "last": 3830.4241773708072
+      "last": 3810.537410853428
      },
      "lower": {
       "warmup": 19,
-      "last": 3552.529622629193
+      "last": 3520.193189146572
      }
     },
     "adx14": {
      "adx": {
       "warmup": 27,
-      "last": 29.681653812823185
+      "last": 32.0011387276278
      },
      "plus_di": {
       "warmup": 14,
-      "last": 12.857161065822396
+      "last": 11.12334827914219
      },
      "minus_di": {
       "warmup": 14,
-      "last": 29.314090035808082
+      "last": 31.615263721692195
      }
     }
    },
@@ -1613,18 +1617,18 @@
      "validation_note": "Measured by this engine on XAUUSD daily at the declared 2.5 bps cost: 277 trades, +40.57R net, 0.1465R per trade. That is a backtest, not a certification: walk-forward, Monte Carlo, sensitivity and the deflated Sharpe under family A have not been run. A second implementation differs by 2.12R (KL-011). Not certified.",
      "backtest": {
       "cost_bps": 2.5,
-      "trades": 277,
-      "gross_r": 43.579,
-      "cost_r": 3.0064,
-      "net_r": 40.5726,
-      "avg_r": 0.1465,
-      "win_rate": 0.4079,
+      "trades": 276,
+      "gross_r": 44.13,
+      "cost_r": 2.9932,
+      "net_r": 41.1368,
+      "avg_r": 0.149,
+      "win_rate": 0.4094,
       "max_drawdown_r": -11.4649,
       "split_date_utc": "2024-01-01",
       "train": {
-       "trades": 180,
-       "avg_r": 0.0605,
-       "net_r": 10.8916
+       "trades": 179,
+       "avg_r": 0.064,
+       "net_r": 11.4558
       },
       "test": {
        "trades": 97,
@@ -1637,7 +1641,7 @@
      "forward": {
       "sample_start": "2026-12-28",
       "closed": 0,
-      "open": 1,
+      "open": 2,
       "avg_r": null,
       "total_r": 0.0,
       "kill_threshold": 20,
@@ -1654,11 +1658,11 @@
      "status": "SIGNAL",
      "reason": null,
      "direction": "SHORT",
-     "bar_time": 1798416000,
+     "bar_time": 1798588800,
      "entry_rule": "next bar open",
-     "stop_distance": 148.62859,
-     "target_distance": 297.25718,
-     "momentum": -523.205
+     "stop_distance": 148.12983,
+     "target_distance": 296.25967,
+     "momentum": -638.751
     },
     {
      "name": "turtle55",
@@ -1675,9 +1679,9 @@
      "direction": null,
      "stop": null,
      "target": null,
-     "bar_time": 1798416000,
+     "bar_time": 1798588800,
      "last_signal_bar_time": 1795132800,
-     "bars_since_signal": 31
+     "bars_since_signal": 33
     },
     {
      "name": "donchian20x10_volregime",
@@ -1690,14 +1694,13 @@
       "clv_min": 0.65,
       "vol_band": true
      },
-     "status": "NO_TRADE",
-     "reason": "NO_SETUP_ON_LAST_BAR",
-     "direction": null,
-     "stop": null,
-     "target": null,
-     "bar_time": 1798416000,
-     "last_signal_bar_time": 1795132800,
-     "bars_since_signal": 31
+     "status": "SIGNAL",
+     "reason": null,
+     "direction": "SELL",
+     "stop": 3674.52583,
+     "target": 3230.13633,
+     "bar_time": 1798588800,
+     "bars_since_signal": 0
     }
    ]
   }
